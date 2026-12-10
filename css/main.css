@@ -1805,6 +1805,9 @@ html.js .site-header [data-header-reveal] [data-reveal] {
 .legal-page .legal-page__content .legal-page__sections section .button {
   color: #000000;
 }
+.legal-page .legal-page__content .legal-page__sections section .button:hover {
+  color: #FFFFFF;
+}
 
 .not-found {
   min-height: calc(100vh - 81px);
@@ -4197,5 +4200,3 @@ html.is-menu-open .mobile-menu__item {
     transition: none;
   }
 }
-
-/*# sourceMappingURL=main.css.map */

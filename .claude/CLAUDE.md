@@ -17,12 +17,12 @@ blanda inte in Duovo eller dess regler här.
 - `index.html`, `about.html`, `work.html`, `contact.html`, `404.html`, `privacy-policy.html`, `cookie-policy.html`
 - `work/*.html` – en sida per case, alla byggda på samma mall (kopiera en befintlig case-sida för ett nytt case).
 - `css/main.css` – den CSS som sajten laddar. **Den är kompilerad från `src/sass/`** – redigera Sass-filerna och kompilera, ändra inte `main.css` för hand.
-  - Kompilera: `npx -y sass@1.109.0 src/sass/main.scss css/main.css` (ger `main.css.map` bredvid). Den versionen ger exakt samma utdata som den befintliga filen.
-  - `css/main-min.css` används inte av någon sida.
+  - Kompilera: `npx -y sass@1.109.0 --no-source-map src/sass/main.scss css/main.css`. Använd exakt den versionen – andra versioner ordnar om CSS:en.
 - `js/main.js` – cookiebanner + Google Analytics, mobilmeny, sticky header, laddning av hover-bilder, årtal i footern. Laddas på alla sidor.
 - `js/reveal.js` (animationer), `js/accordions.js`, `js/work.js` (filter/vy på work.html), `js/contact-form.js` (Formspree).
 - `assets/images/projects/<case>/` – `hero-<case>.webp`, `hero-<case>-1440.webp`, `overview-device.webp`, `challenge-0X.webp`, `approach-0X.webp`, `thumbnail-<case>.webp`, `thumbnail-hover-<case>.webp`.
-- `assets/email-signatures/` och `assets/images/email/` hör till e-postsignaturen, inte sajten.
+- `assets/email-signatures/` och `assets/images/email/` hör till e-postsignaturen. Ta inte bort dem: signaturen hämtar bilderna från lucasrosendahl.com.
+- `README.md` beskriver struktur och bygge på engelska.
 
 ## Konventioner
 
