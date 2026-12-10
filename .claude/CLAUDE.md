@@ -20,7 +20,7 @@ blanda inte in Duovo eller dess regler här.
   - Kompilera: `npx -y sass@1.109.0 --no-source-map src/sass/main.scss css/main.css`. Använd exakt den versionen – andra versioner ordnar om CSS:en.
 - `js/main.js` – cookiebanner + Google Analytics, mobilmeny, sticky header, laddning av hover-bilder, årtal i footern. Laddas på alla sidor.
 - `js/reveal.js` (animationer), `js/accordions.js`, `js/work.js` (filter/vy på work.html), `js/contact-form.js` (Formspree).
-- `assets/images/projects/<case>/` – `hero-<case>.webp`, `hero-<case>-1440.webp`, `overview-device.webp`, `challenge-0X.webp`, `approach-0X.webp`, `thumbnail-<case>.webp`, `thumbnail-hover-<case>.webp`.
+- `assets/images/projects/<case>/` – `hero-<case>.webp`, `hero-<case>-1440.webp`, `overview-device.webp`, `challenge-0X.webp`, `approach-0X.webp`, `thumbnail-<case>.webp` (+ `-320` och `-700`), `thumbnail-hover-<case>.webp` (+ `-700`).
 - `assets/email-signatures/` och `assets/images/email/` hör till e-postsignaturen. Ta inte bort dem: signaturen hämtar bilderna från lucasrosendahl.com.
 - `README.md` beskriver struktur och bygge på engelska.
 
@@ -31,6 +31,7 @@ blanda inte in Duovo eller dess regler här.
 - Bilder sparas som WebP, komprimerade (inte förlustfritt):
   - Hero: 2880 px bred + en 1440 px-version, med `srcset`/`sizes`, `width`/`height` och `fetchpriority="high"`.
   - Hover-miniatyrer: under ~100 kB. I HTML används `data-src` (inte `src`) – `js/main.js` laddar dem bara på enheter med mus.
+  - Miniatyrer (1384 px) har mindre versioner på 320 och 700 px och används med `srcset`/`sizes` (kort: samma `sizes` som befintliga kort, listvyn på Work: `sizes="75px"`). Hover-bilden har `data-srcset`.
   - Övriga bilder: `loading="lazy"` och en beskrivande `alt`. Dekorativa bilder får `alt=""`.
   - Alla `<img>` har `width`/`height` med bildens verkliga mått (CSS har `height: auto`).
   - Varje case har en delningsbild `assets/images/og/og-<case>.jpg` (1200×630, beskuren från hero-bilden) som används i `og:image` och `twitter:image`. `og:title` = sidans `<title>`.

@@ -478,6 +478,10 @@
 
     const load = (img) => {
       if (!img.dataset.src) return;
+      if (img.dataset.srcset) {
+        img.srcset = img.dataset.srcset;
+        img.removeAttribute("data-srcset");
+      }
       img.src = img.dataset.src;
       img.removeAttribute("data-src");
     };
