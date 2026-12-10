@@ -183,6 +183,8 @@
         height: 56px;
         object-fit: cover;
         border-radius: 4px;
+        outline: 1px solid $c-media-outline;
+        outline-offset: -1px;
         display: block;
       }
       @include for-tablet() {

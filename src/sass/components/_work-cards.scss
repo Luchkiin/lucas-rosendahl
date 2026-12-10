@@ -41,6 +41,9 @@
       background: $c-surface;
       border-radius: 11px;
       overflow: hidden;
+      // Thin edge in dark mode so dark images do not melt into the card
+      outline: 1px solid $c-media-outline;
+      outline-offset: -1px;
       transform: translateZ(0);
       backface-visibility: hidden;
       @include for-mobile() {

@@ -301,39 +301,78 @@ html.is-loaded {
 }
 
 /* Light / dark mode button */
+$theme-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
 .theme-toggle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
+  gap: $spacing-xs;
+  min-width: 44px;
   height: 44px;
   padding: 0;
   border: 0;
-  border-radius: 50%;
+  border-radius: 999px;
   background: transparent;
   color: inherit;
+  font: inherit;
   cursor: pointer;
 
   &:hover {
     color: $c-accent;
   }
 
-  .theme-toggle__icon {
+  // Both icons sit on top of each other; the one for the mode you switch TO is shown
+  .theme-toggle__icons {
+    position: relative;
     display: block;
+    width: 24px;
+    height: 24px;
   }
 
-  // Show the icon for the mode you switch TO
+  .theme-toggle__icon {
+    position: absolute;
+    inset: 0;
+    display: block;
+    transition:
+      opacity 360ms $theme-ease,
+      transform 520ms $theme-ease;
+  }
+
   .theme-toggle__icon--to-light {
-    display: none;
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.5);
+  }
+
+  // Header button: hidden on mobile, the menu has its own
+  &:not(.theme-toggle--menu) {
+    @include for-mobile() {
+      display: none;
+    }
+  }
+}
+
+/* Button inside the mobile menu */
+.theme-toggle--menu {
+  color: $white;
+  font-size: $fontSize-18;
+  font-weight: $semiBold-weight;
+  letter-spacing: $letterSpacing-048;
+  padding-right: $spacing-xs;
+
+  &:hover {
+    color: $white;
   }
 }
 
 @mixin theme-toggle-dark-icons {
   .theme-toggle__icon--to-dark {
-    display: none;
+    opacity: 0;
+    transform: rotate(90deg) scale(0.5);
   }
   .theme-toggle__icon--to-light {
-    display: block;
+    opacity: 1;
+    transform: none;
   }
 }
 
@@ -345,4 +384,30 @@ html.is-loaded {
 
 :root[data-theme="dark"] {
   @include theme-toggle-dark-icons;
+}
+
+/* Smooth theme change: cross-fade the whole page (View Transitions) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 450ms;
+  animation-timing-function: $theme-ease;
+}
+
+/* Fallback for browsers without View Transitions: fade colors briefly */
+html.is-theme-changing,
+html.is-theme-changing *,
+html.is-theme-changing *::before,
+html.is-theme-changing *::after {
+  transition:
+    background-color 450ms $theme-ease,
+    color 450ms $theme-ease,
+    border-color 450ms $theme-ease,
+    outline-color 450ms $theme-ease,
+    fill 450ms $theme-ease !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle .theme-toggle__icon {
+    transition: none;
+  }
 }

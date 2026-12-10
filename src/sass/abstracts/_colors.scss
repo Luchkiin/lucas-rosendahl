@@ -43,6 +43,8 @@ $theme-light: (
   "hover": rgba(0, 0, 0, 0.025),
   "logo-filter": invert(0),
   "logo-mobile-filter": brightness(0),
+  "media-outline": transparent,
+  "footer-border": transparent,
 );
 
 $theme-dark: (
@@ -64,6 +66,8 @@ $theme-dark: (
   "hover": rgba(255, 255, 255, 0.04),
   "logo-filter": invert(1),
   "logo-mobile-filter": brightness(0) invert(1),
+  "media-outline": rgba(255, 255, 255, 0.14),
+  "footer-border": #2F2F33,
 );
 
 $c-bg: var(--c-bg);
@@ -82,3 +86,5 @@ $c-inverse-text: var(--c-inverse-text);
 $c-panel: var(--c-panel);
 $c-header-bg: var(--c-header-bg);
 $c-hover: var(--c-hover);
+$c-media-outline: var(--c-media-outline);
+$c-footer-border: var(--c-footer-border);

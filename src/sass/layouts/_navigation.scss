@@ -96,7 +96,7 @@
     padding: 0 6px $spacing-xs $spacing-xs;
     height: 100%;
     display: grid;
-    grid-template-rows: auto 1fr;
+    grid-template-rows: auto 1fr auto;
     min-height: 0;
 
     .mobile-menu__content {
@@ -124,6 +124,12 @@
       }
     }
   }
+}
+
+/* Theme button at the bottom of the menu */
+.mobile-menu__footer {
+  display: flex;
+  padding-bottom: env(safe-area-inset-bottom);
 }
 
 /* Open state */
@@ -174,7 +180,7 @@ html.is-menu-open .mobile-menu {
     line-height: normal;
 
     &.is-active {
-      color: $blue;
+      color: $c-accent;
     }
   }
 }

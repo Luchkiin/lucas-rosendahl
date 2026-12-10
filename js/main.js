@@ -528,21 +528,41 @@
       const next = currentTheme() === "dark" ? "light" : "dark";
       buttons.forEach((btn) => {
         btn.setAttribute("aria-label", `Switch to ${next} mode`);
+        const label = $(".theme-toggle__label", btn);
+        if (label) label.textContent = next === "dark" ? "Dark mode" : "Light mode";
       });
+    };
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let fadeTimer;
+
+    // Cross-fade the page when the theme changes
+    const withTransition = (change) => {
+      if (reduceMotion.matches) return change();
+      if (document.startViewTransition) {
+        document.startViewTransition(change);
+        return;
+      }
+      root.classList.add("is-theme-changing");
+      change();
+      clearTimeout(fadeTimer);
+      fadeTimer = setTimeout(() => root.classList.remove("is-theme-changing"), 500);
     };
 
     buttons.forEach((btn) => {
       btn.addEventListener("click", () => {
         const next = currentTheme() === "dark" ? "light" : "dark";
-        // Back to "follow the system" when the choice matches the system
-        if ((next === "dark") === systemDark.matches) {
-          delete root.dataset.theme;
-          try { localStorage.removeItem("theme"); } catch (e) {}
-        } else {
-          root.dataset.theme = next;
-          try { localStorage.setItem("theme", next); } catch (e) {}
-        }
-        updateButtons();
+        withTransition(() => {
+          // Back to "follow the system" when the choice matches the system
+          if ((next === "dark") === systemDark.matches) {
+            delete root.dataset.theme;
+            try { localStorage.removeItem("theme"); } catch (e) {}
+          } else {
+            root.dataset.theme = next;
+            try { localStorage.setItem("theme", next); } catch (e) {}
+          }
+          updateButtons();
+        });
       });
     });
 
