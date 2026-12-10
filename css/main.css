@@ -2596,10 +2596,13 @@ html.js .site-header [data-header-reveal] [data-reveal] {
     gap: 0;
   }
 }
-.site-header .header__inner .menu-toggle,
-.site-header .header__inner .theme-toggle {
+.site-header .header__inner .menu-toggle {
   color: var(--c-text);
   transition: color 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.site-header .header__inner .theme-toggle {
+  color: var(--c-text);
+  transition: color 280ms cubic-bezier(0.22, 1, 0.36, 1), background-color 280ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .page-home {
@@ -2744,14 +2747,12 @@ html.is-loaded .site-header .header__logotype img {
   font: inherit;
   cursor: pointer;
 }
-.theme-toggle:hover {
-  color: var(--c-accent);
-}
 .theme-toggle .theme-toggle__icons {
   position: relative;
   display: block;
   width: 24px;
   height: 24px;
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .theme-toggle .theme-toggle__icon {
   position: absolute;
@@ -2767,6 +2768,21 @@ html.is-loaded .site-header .header__logotype img {
   .theme-toggle:not(.theme-toggle--menu) {
     display: none;
   }
+}
+
+/* Hover (mouse only): soft round background, accent color and a small turn of the icon.
+   Selector matches the header color rules so hover wins over them. */
+@media (hover: hover) and (pointer: fine) {
+  .site-header .header__inner .theme-toggle:hover {
+    color: var(--c-accent);
+    background-color: var(--c-subtle);
+  }
+  .theme-toggle:hover .theme-toggle__icons {
+    transform: rotate(-20deg);
+  }
+}
+.site-header .header__inner .theme-toggle:focus-visible {
+  background-color: var(--c-subtle);
 }
 
 /* Button inside the mobile menu */
@@ -2816,8 +2832,12 @@ html.is-theme-changing *::after {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .theme-toggle .theme-toggle__icon {
+  .theme-toggle .theme-toggle__icon,
+  .theme-toggle .theme-toggle__icons {
     transition: none;
+  }
+  .theme-toggle:hover .theme-toggle__icons {
+    transform: none;
   }
 }
 /* =========================================================
