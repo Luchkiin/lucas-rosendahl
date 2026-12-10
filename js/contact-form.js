@@ -115,9 +115,17 @@
       form.reset();
       fields.forEach((f) => f.classList.remove("is-valid", "is-invalid"));
 
+      // Analytics (only sent if the visitor accepted cookies). No form content is sent.
+      if (typeof window.gtag === "function") {
+        window.gtag("event", "generate_lead", { form_name: "contact" });
+      }
+
       showStatus("success", "Message sent! I’ll get back to you soon.");
       statusEl?.focus?.({ preventScroll: true });
     } catch {
+      if (typeof window.gtag === "function") {
+        window.gtag("event", "contact_form_error", { form_name: "contact" });
+      }
       showStatus("error", "Something went wrong. Please try again.");
     } finally {
       submitBtn?.removeAttribute("disabled");
