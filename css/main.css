@@ -2383,9 +2383,12 @@ html.js .site-header [data-header-reveal] [data-reveal] {
   min-width: 0;
 }
 .work-detail .work-detail__next .work-detail__next-label {
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--c-muted);
+  margin-bottom: 8px;
+}
+@media only screen and (max-width: 768px) {
+  .work-detail .work-detail__next .work-detail__next-label {
+    margin-bottom: 0;
+  }
 }
 .work-detail .work-detail__next .work-detail__next-title {
   font-size: 3rem;

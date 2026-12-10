@@ -424,10 +424,12 @@
       min-width: 0;
     }
 
+    // Uses the shared .section-label (blue square + uppercase text)
     .work-detail__next-label {
-      font-size: $fontSize-14;
-      font-weight: $medium-weight;
-      color: $c-muted;
+      margin-bottom: $spacing-xxs;
+      @include for-mobile() {
+        margin-bottom: 0;
+      }
     }
 
     .work-detail__next-title {
