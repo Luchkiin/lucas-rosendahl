@@ -28,6 +28,7 @@ blanda inte in Duovo eller dess regler här.
 
 - Interna länkar är absoluta och **utan `.html`**: `/about`, `/work/jtt`. GitHub Pages löser upp dem.
 - `canonical` och `og:url` använder samma adress utan `.html`. Nya sidor läggs även in i `sitemap.xml`.
+- Strukturerad data (JSON-LD i `<head>`): startsidan har `Person` (`@id` `https://lucasrosendahl.com/#person`), About har `ProfilePage`, varje case har `CreativeWork` + `BreadcrumbList` som pekar på samma `@id`. Ett nytt case får en kopia med egna värden (namn, beskrivning, adress, delningsbild, år).
 - Bilder sparas som WebP, komprimerade (inte förlustfritt):
   - Hero: 2880 px bred + en 1440 px-version, med `srcset`/`sizes`, `width`/`height` och `fetchpriority="high"`.
   - Hover-miniatyrer: under ~100 kB. I HTML används `data-src` (inte `src`) – `js/main.js` laddar dem bara på enheter med mus.
