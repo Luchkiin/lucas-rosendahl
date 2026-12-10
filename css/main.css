@@ -110,6 +110,7 @@ button, input[type=submit], input[type=reset] {
   --c-logo-mobile-filter: brightness(0);
   --c-media-outline: transparent;
   --c-footer-border: transparent;
+  --c-footer-bg: #151515;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -135,6 +136,7 @@ button, input[type=submit], input[type=reset] {
     --c-logo-mobile-filter: brightness(0) invert(1);
     --c-media-outline: rgba(255, 255, 255, 0.14);
     --c-footer-border: #2F2F33;
+    --c-footer-bg: #0F0F10;
   }
 }
 :root[data-theme=dark] {
@@ -159,6 +161,7 @@ button, input[type=submit], input[type=reset] {
   --c-logo-mobile-filter: brightness(0) invert(1);
   --c-media-outline: rgba(255, 255, 255, 0.14);
   --c-footer-border: #2F2F33;
+  --c-footer-bg: #0F0F10;
 }
 
 @font-face {
@@ -3017,7 +3020,7 @@ html.is-menu-open .mobile-menu__item {
   }
 }
 .site-footer {
-  background-color: var(--c-panel);
+  background-color: var(--c-footer-bg);
   box-shadow: inset 0 1px 0 var(--c-footer-border);
   color: #FFFFFF;
 }

@@ -45,6 +45,7 @@ $theme-light: (
   "logo-mobile-filter": brightness(0),
   "media-outline": transparent,
   "footer-border": transparent,
+  "footer-bg": $bg-dark,
 );
 
 $theme-dark: (
@@ -68,6 +69,7 @@ $theme-dark: (
   "logo-mobile-filter": brightness(0) invert(1),
   "media-outline": rgba(255, 255, 255, 0.14),
   "footer-border": #2F2F33,
+  "footer-bg": #0F0F10, // same as page bg: footer blends in, separated by the top line
 );
 
 $c-bg: var(--c-bg);
@@ -88,3 +90,4 @@ $c-header-bg: var(--c-header-bg);
 $c-hover: var(--c-hover);
 $c-media-outline: var(--c-media-outline);
 $c-footer-border: var(--c-footer-border);
+$c-footer-bg: var(--c-footer-bg);
