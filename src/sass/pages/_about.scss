@@ -55,7 +55,7 @@
         font-weight: $regular-weight;
         line-height: $lineHeight-21;
         letter-spacing: $letterSpacing--005;
-        color: $dark-grey;
+        color: $c-muted;
         @include for-tablet() {
           text-align: left;
           max-width: 400px;
@@ -66,7 +66,7 @@
       }
     }
     .about-page__head-right {
-      background-color: $light-grey;
+      background-color: $c-subtle;
       border-radius: $border-radius-xl;
       padding: 4px;
       @include for-mobile() {
@@ -117,7 +117,7 @@
           align-items: center;
           gap: $spacing-xl;
           padding-bottom: 12px;
-          border-bottom: 0.5px solid $grey;
+          border-bottom: 0.5px solid $c-border;
           @include for-mobile() {
             grid-template-columns: 1fr;
             gap: 6px;
@@ -127,7 +127,7 @@
             font-weight: $regular-weight;
             line-height: $lineHeight-21;
             letter-spacing: $letterSpacing--005;
-            color: $dark-grey;
+            color: $c-muted;
             @include for-mobile() {
               font-size: $fontSize-14;
             }
@@ -214,14 +214,14 @@
       grid-template-columns: repeat(2, 1fr);
       align-items: stretch;
       gap: 6px;
-      background-color: $light-grey;
+      background-color: $c-subtle;
       border-radius: $border-radius-xl;
       padding: 6px;
       @include for-mobile() {
         grid-template-columns: repeat(1, 1fr);
       }
       .tool-card {
-        background-color: $white;
+        background-color: $c-surface;
         padding: $spacing-s;
         border-radius: 11px;
         display: flex;
@@ -263,7 +263,7 @@
             font-weight: $regular-weight;
             line-height: $lineHeight-21;
             letter-spacing: $letterSpacing--005;
-            color: $dark-grey;
+            color: $c-muted;
             line-height: normal;
             @include for-tablet() {
               font-size: $fontSize-14;

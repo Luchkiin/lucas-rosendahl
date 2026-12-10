@@ -53,7 +53,7 @@
       font-weight: $regular-weight;
       line-height: $lineHeight-21;
       letter-spacing: $letterSpacing--005;
-      color: $dark-grey;
+      color: $c-muted;
       @include for-tablet() {
         text-align: left;
       }
@@ -98,7 +98,7 @@
     gap: 0;
 
     .project-row {
-      border-top: 0.5px solid $grey;
+      border-top: 0.5px solid $c-border;
 
       &:last-child {
         border-bottom: none;
@@ -134,12 +134,12 @@
       }
 
       &:hover {
-        background: rgba(0, 0, 0, 0.025);
+        background: $c-hover;
       }
     }
 
     .project-row__index {
-      color: $dark-grey;
+      color: $c-muted;
       font-size: $fontSize-14;
       font-weight: $regular-weight;
       line-height: $lineHeight-21;
@@ -191,7 +191,7 @@
     }
     .project-row__thumb.with-border {
       img {
-        border: solid 0.5px $grey;
+        border: solid 0.5px $c-border;
       }
     }
     .project-row__chevron {

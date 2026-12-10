@@ -1,7 +1,7 @@
 @use "../abstracts/" as *;
 
 .site-footer {
-  background-color: $bg-dark;
+  background-color: $c-panel;
   color: $white;
   .container {
     display: flex;

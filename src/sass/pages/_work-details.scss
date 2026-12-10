@@ -74,7 +74,7 @@
             font-weight: $regular-weight;
             line-height: $lineHeight-21;
             letter-spacing: $letterSpacing--005;
-            color: $dark-grey;
+            color: $c-muted;
             @include for-mobile() {
               font-size: $fontSize-14;
             }
@@ -105,11 +105,11 @@
                 letter-spacing: $letterSpacing-048;
               }
               .work-detail__meta-type {
-                color: $dark-grey;
+                color: $c-muted;
               }
             }
             .work-detail__meta-separator {
-              color: $dark-grey;
+              color: $c-muted;
               @include for-tablet() {
                 display: none;
               }
@@ -169,7 +169,7 @@
           margin-bottom: $spacing-xxs;
         }
         .section-label__text-index {
-          color: $dark-grey;
+          color: $c-muted;
         }
       }
       .work-detail__section-body {
@@ -208,7 +208,7 @@
             font-weight: $regular-weight;
             line-height: $lineHeight-21;
             letter-spacing: $letterSpacing--005;
-            color: $dark-grey;
+            color: $c-muted;
             margin-bottom: $spacing-xs;
             @include for-mobile() {
               font-size: $fontSize-14;
@@ -277,7 +277,7 @@
         font-weight: $regular-weight;
         line-height: $lineHeight-21;
         letter-spacing: $letterSpacing--005;
-        color: $dark-grey;
+        color: $c-muted;
         @include for-tablet() {
           font-size: $fontSize-14;
         }
@@ -317,7 +317,7 @@
   }
   .work-detail__section-outcomes {
     padding-bottom: $spacing-xxxl;
-    border-bottom: 0.5px solid $grey;
+    border-bottom: 0.5px solid $c-border;
     @include for-tablet() {
       padding: $spacing-xxl 0;
     }
@@ -376,7 +376,7 @@
         font-weight: $regular-weight;
         line-height: $lineHeight-21;
         letter-spacing: $letterSpacing--005;
-        color: $dark-grey;
+        color: $c-muted;
         @include for-mobile() {
           font-size: $fontSize-14;
         }

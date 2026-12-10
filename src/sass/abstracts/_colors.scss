@@ -15,3 +15,70 @@ $scrollbar-thumb: #D8D8D8;
 // Status
 $validation-error: #e77e23;
 $validation-success: #2ECC71;
+
+// =========================================================
+// Theme tokens (light / dark)
+// Values live in CSS custom properties (see base/_theme.scss),
+// so the same compiled CSS works in both modes.
+// Use these for anything that should change with the theme.
+// Literal colors above are for surfaces that look the same in both
+// (dark panels, hero video, footer text).
+// =========================================================
+$theme-light: (
+  "bg": #FFFFFF,
+  "surface": #FFFFFF,
+  "field": $bg-light,
+  "subtle": $light-grey,
+  "pill": #FFFFFF,
+  "pill-hover": rgba(255, 255, 255, 0.75),
+  "border": $grey,
+  "text": $black,
+  "muted": $dark-grey,
+  "muted-strong": $darkest-grey,
+  "accent": $blue,
+  "inverse-bg": $black,
+  "inverse-text": $white,
+  "panel": $bg-dark,
+  "header-bg": rgba(255, 255, 255, 0.8),
+  "hover": rgba(0, 0, 0, 0.025),
+  "logo-filter": invert(0),
+  "logo-mobile-filter": brightness(0),
+);
+
+$theme-dark: (
+  "bg": #0F0F10,
+  "surface": #1A1A1C,
+  "field": #1A1A1C,
+  "subtle": #232326,
+  "pill": #3A3A3F,
+  "pill-hover": rgba(255, 255, 255, 0.08),
+  "border": #2F2F33,
+  "text": #F2F2F3,
+  "muted": #A0A0A7,
+  "muted-strong": #BDBDC3,
+  "accent": #7B93FF,
+  "inverse-bg": #F2F2F3,
+  "inverse-text": #0F0F10,
+  "panel": #1A1A1C,
+  "header-bg": rgba(15, 15, 16, 0.8),
+  "hover": rgba(255, 255, 255, 0.04),
+  "logo-filter": invert(1),
+  "logo-mobile-filter": brightness(0) invert(1),
+);
+
+$c-bg: var(--c-bg);
+$c-surface: var(--c-surface);
+$c-field: var(--c-field);
+$c-subtle: var(--c-subtle);
+$c-pill: var(--c-pill);
+$c-pill-hover: var(--c-pill-hover);
+$c-border: var(--c-border);
+$c-text: var(--c-text);
+$c-muted: var(--c-muted);
+$c-muted-strong: var(--c-muted-strong);
+$c-accent: var(--c-accent);
+$c-inverse-bg: var(--c-inverse-bg);
+$c-inverse-text: var(--c-inverse-text);
+$c-panel: var(--c-panel);
+$c-header-bg: var(--c-header-bg);
+$c-hover: var(--c-hover);

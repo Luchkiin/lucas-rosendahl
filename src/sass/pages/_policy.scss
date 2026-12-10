@@ -42,7 +42,7 @@
       font-weight: $regular-weight;
       line-height: $lineHeight-21;
       letter-spacing: $letterSpacing--005;
-      color: $dark-grey;
+      color: $c-muted;
       margin-bottom: $spacing-xs;
       @include for-mobile() {
         font-size: $fontSize-14;
@@ -53,7 +53,7 @@
       font-weight: $regular-weight;
       line-height: $lineHeight-21;
       letter-spacing: $letterSpacing--005;
-      color: $dark-grey;
+      color: $c-muted;
       @include for-mobile() {
         font-size: $fontSize-14;
       }
@@ -87,7 +87,7 @@
           font-weight: $regular-weight;
           line-height: $lineHeight-21;
           letter-spacing: $letterSpacing--005;
-          color: $dark-grey;
+          color: $c-muted;
           margin-bottom: $spacing-xs;
           @include for-mobile() {
             font-size: $fontSize-14;
@@ -101,7 +101,7 @@
           font-weight: $regular-weight;
           line-height: $lineHeight-21;
           letter-spacing: $letterSpacing--005;
-          color: $dark-grey;
+          color: $c-muted;
           display: flex;
           flex-direction: column;
           gap: 6px;
@@ -112,13 +112,13 @@
           }
         }
         strong {
-          color: $black;
+          color: $c-text;
         }
         // Buttons inside text (e.g. "Change cookie settings") keep black text
         .button {
-          color: $black;
+          color: $c-text;
           &:hover {
-            color: $white;
+            color: $c-inverse-text;
           }
         }
       }

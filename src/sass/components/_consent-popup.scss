@@ -20,7 +20,7 @@
     left: $spacing-s;
     bottom: calc(#{$spacing-s} + env(safe-area-inset-bottom));
     width: min(375px, calc(100vw - (#{$spacing-s} * 2)));
-    background: $white;
+    background: $c-surface;
     border-radius: $border-radius-xl;
     padding: 20px;
     box-shadow: 0 0.6px 1.6px -1.5px rgba(0, 0, 0, 0.17),
@@ -64,7 +64,7 @@
       font-weight: $medium-weight;
       line-height: $lineHeight-21;
       letter-spacing: $letterSpacing--005;
-      color: $blue;
+      color: $c-accent;
     }
   }
 
@@ -76,8 +76,7 @@
   }
 
   &.is-visible {
-    pointer-events: auto;
-
+    // Only the banner itself takes clicks; the rest of the page stays usable
     .cookie-consent__overlay {
       opacity: 1;
     }
@@ -85,6 +84,7 @@
     .cookie-consent__content {
       opacity: 1;
       transform: translateY(0);
+      pointer-events: auto;
     }
   }
 

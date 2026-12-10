@@ -13,7 +13,7 @@
   }
   .border-wrapper {
     padding-bottom: $spacing-xxxl;
-    border-bottom: 0.5px solid $grey;
+    border-bottom: 0.5px solid $c-border;
     @include for-tablet() {
       padding-bottom: $spacing-xxl;
     }
@@ -57,7 +57,7 @@
           letter-spacing: $letterSpacing--0064;
         }
         span {
-          color: $dark-grey;
+          color: $c-muted;
         }
       }
       .about-teaser__actions {
@@ -124,7 +124,7 @@
         font-weight: $regular-weight;
         line-height: $lineHeight-21;
         letter-spacing: $letterSpacing--005;
-        color: $dark-grey;
+        color: $c-muted;
         max-width: 400px;
         @include for-mobile() {
           font-size: $fontSize-14;
@@ -150,7 +150,7 @@
     padding: $spacing-xl $spacing-s;
   }
   .container {
-    background-color: $bg-dark;
+    background-color: $c-panel;
     padding: $spacing-xxxl $spacing-xxxl 56px $spacing-xxxl;
     border-radius: $border-radius-xxl;
     color: $white;
@@ -257,7 +257,7 @@
         font-weight: $regular-weight;
         line-height: $lineHeight-21;
         letter-spacing: $letterSpacing--005;
-        color: $dark-grey;
+        color: $c-muted;
         margin-bottom: $spacing-xl;
         @include for-tablet() {
           margin-bottom: $spacing-l;

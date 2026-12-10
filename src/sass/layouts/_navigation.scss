@@ -9,7 +9,7 @@
 /* Toggle button */
 .menu-toggle {
   display: none;
-  color: $black;
+  color: $c-text;
 
   @include for-mobile() {
     display: inline-flex;

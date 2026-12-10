@@ -59,7 +59,7 @@
         font-weight: $regular-weight;
         line-height: $lineHeight-21;
         letter-spacing: $letterSpacing--005;
-        color: $dark-grey;
+        color: $c-muted;
         @include for-mobile() {
           font-size: $fontSize-14;
         }
@@ -73,7 +73,7 @@
     justify-content: space-between;
     gap: $spacing-xxxl;
     padding-bottom: $spacing-xxxl;
-    border-bottom: 0.5px solid $grey;
+    border-bottom: 0.5px solid $c-border;
     @include for-tablet() {
       padding-bottom: $spacing-xxl;
       grid-template-columns: 1fr;
@@ -99,7 +99,7 @@
           font-weight: $semiBold-weight;
           letter-spacing: $letterSpacing--0064;
           line-height: normal;
-          color: $dark-grey;
+          color: $c-muted;
           @include for-mobile() {
             font-size: $fontSize-16;
           }
@@ -123,13 +123,13 @@
             }
             a {
               position: relative;
-              color: $black;
+              color: $c-text;
               background-image: linear-gradient(
                 to right,
-                $blue 0%,
-                $blue 50%,
-                $black 50%,
-                $black 100%
+                $c-accent 0%,
+                $c-accent 50%,
+                $c-text 50%,
+                $c-text 100%
               );
               background-size: 200% 100%;
               background-position: 100% 0;
@@ -146,7 +146,7 @@
         }
       }
       .contact-page__divider {
-        border-bottom: 0.5px solid $grey;
+        border-bottom: 0.5px solid $c-border;
       }
     }
   }

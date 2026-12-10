@@ -86,13 +86,13 @@
           font-size: $fontSize-18;
           font-weight: $semiBold-weight;
           letter-spacing: $letterSpacing-048;
-          color: $black;
+          color: $c-text;
           background-image: linear-gradient(
             to right,
-            $blue 0%,
-            $blue 50%,
-            $black 50%,
-            $black 100%
+            $c-accent 0%,
+            $c-accent 50%,
+            $c-text 50%,
+            $c-text 100%
           );
           background-size: 200% 100%;
           background-position: 100% 0;
@@ -108,8 +108,8 @@
           &.is-active {
             background-image: none;
             background-position: 0 0;
-            color: $blue;
-            -webkit-text-fill-color: $blue;
+            color: $c-accent;
+            -webkit-text-fill-color: $c-accent;
           }
 
           @include for-tablet() {
@@ -125,8 +125,24 @@
       }
     }
 
-    .menu-toggle {
-      color: $black;
+    // Nav, theme button and (mobile) menu button on the right
+    .header__actions {
+      display: flex;
+      align-items: center;
+      gap: $spacing-s;
+
+      @include for-tablet() {
+        gap: $spacing-xs;
+      }
+
+      @include for-mobile() {
+        gap: 0;
+      }
+    }
+
+    .menu-toggle,
+    .theme-toggle {
+      color: $c-text;
       transition: color 280ms cubic-bezier(0.22, 1, 0.36, 1);
     }
   }
@@ -169,7 +185,8 @@ body:not(.page-home) {
         filter: none;
       }
 
-      .menu-toggle {
+      .menu-toggle,
+      .theme-toggle {
         color: $white;
       }
     }
@@ -179,18 +196,19 @@ body:not(.page-home) {
 body:not(.page-home) {
   .site-header:not(.is-scrolled) {
     .header__inner {
-      background-color: rgba(255, 255, 255, 0.8);
-      border-bottom-color: $grey;
+      background-color: $c-header-bg;
+      border-bottom-color: $c-border;
       box-shadow: none;
     }
 
     @include for-mobile() {
       .header__logotype__mobile img {
-        filter: brightness(0);
+        filter: var(--c-logo-mobile-filter);
       }
 
-      .menu-toggle {
-        color: $black;
+      .menu-toggle,
+      .theme-toggle {
+        color: $c-text;
       }
     }
   }
@@ -198,7 +216,7 @@ body:not(.page-home) {
 
 .site-header.is-scrolled {
   .header__inner {
-    background-color: rgba(255, 255, 255, 0.8);
+    background-color: $c-header-bg;
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
@@ -217,13 +235,14 @@ body:not(.page-home) {
       padding-bottom: $spacing-xxs;
     }
 
-    .menu-toggle {
-      color: $black;
+    .menu-toggle,
+    .theme-toggle {
+      color: $c-text;
     }
 
     @include for-mobile() {
       .header__logotype__mobile img {
-        filter: brightness(0); // vit svg blir svart vid scroll
+        filter: var(--c-logo-mobile-filter); // white svg turns black (light) or white (dark) on scroll
       }
     }
   }
@@ -237,7 +256,7 @@ body:not(.page-home) {
         display: block;
         opacity: 0;
         transform: translateY(-6px);
-        filter: blur(2px);
+        filter: var(--c-logo-filter) blur(2px);
         transition:
           opacity 530ms cubic-bezier(0.22, 1, 0.36, 1),
           transform 720ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -257,7 +276,7 @@ html.is-loaded {
   .site-header .header__logotype img {
     opacity: 1;
     transform: translateY(0);
-    filter: blur(0);
+    filter: var(--c-logo-filter) blur(0);
   }
 }
 
@@ -265,7 +284,8 @@ html.is-loaded {
   .site-header .header__inner,
   .site-header .header__logotype img,
   .site-header .header__logotype__mobile img,
-  .site-header .menu-toggle {
+  .site-header .menu-toggle,
+  .site-header .theme-toggle {
     transition: none !important;
   }
 
@@ -273,6 +293,56 @@ html.is-loaded {
   .site-header .header__logotype__mobile img {
     opacity: 1 !important;
     transform: none !important;
-    filter: none !important;
   }
+
+  .site-header .header__logotype img {
+    filter: var(--c-logo-filter) !important;
+  }
+}
+
+/* Light / dark mode button */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+
+  &:hover {
+    color: $c-accent;
+  }
+
+  .theme-toggle__icon {
+    display: block;
+  }
+
+  // Show the icon for the mode you switch TO
+  .theme-toggle__icon--to-light {
+    display: none;
+  }
+}
+
+@mixin theme-toggle-dark-icons {
+  .theme-toggle__icon--to-dark {
+    display: none;
+  }
+  .theme-toggle__icon--to-light {
+    display: block;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    @include theme-toggle-dark-icons;
+  }
+}
+
+:root[data-theme="dark"] {
+  @include theme-toggle-dark-icons;
 }

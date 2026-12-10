@@ -1,0 +1,29 @@
+@use "sass:map";
+@use "../abstracts/" as *;
+
+// Writes every theme token as a CSS custom property
+@mixin theme-vars($theme) {
+  @each $name, $value in $theme {
+    --c-#{$name}: #{$value};
+  }
+}
+
+// Light is the default
+:root {
+  color-scheme: light;
+  @include theme-vars($theme-light);
+}
+
+// Follow the system setting unless the visitor picked light
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    @include theme-vars($theme-dark);
+  }
+}
+
+// Visitor picked dark with the theme button
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  @include theme-vars($theme-dark);
+}

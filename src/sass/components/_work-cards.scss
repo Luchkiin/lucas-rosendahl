@@ -13,7 +13,7 @@
   }
   .project-card {
     padding: $spacing-xxs;
-    background-color: $light-grey;
+    background-color: $c-subtle;
     border-radius: $border-radius-xl;
     overflow: hidden;
     transition:
@@ -38,7 +38,7 @@
     .project-card__media {
       position: relative;
       aspect-ratio: 4 / 3;
-      background: $white;
+      background: $c-surface;
       border-radius: 11px;
       overflow: hidden;
       transform: translateZ(0);
@@ -102,7 +102,7 @@
           font-weight: $regular-weight;
           line-height: $lineHeight-21;
           letter-spacing: $letterSpacing--005;
-          color: $darkest-grey;
+          color: $c-muted-strong;
           transition:
             color $hover-slow $hover-ease,
             opacity $hover-slow $hover-ease;
@@ -124,7 +124,7 @@
 
     @media (hover: hover) and (pointer: fine) {
       &:hover {
-        background: $bg-dark;
+        background: $c-panel;
       }
 
       &:hover .project-card__img--default {
@@ -148,7 +148,7 @@
     }
 
     &:focus-within {
-      background: $bg-dark;
+      background: $c-panel;
     }
     &:focus-within .project-card__footer {
       color: $white;

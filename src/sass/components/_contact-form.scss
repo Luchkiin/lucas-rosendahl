@@ -59,10 +59,10 @@
       .field__input,
       .field__textarea {
         padding: 13.5px 12px;
-        background-color: $bg-light;
+        background-color: $c-field;
         border: 0.5px solid transparent;
         border-radius: $border-radius-m;
-        color: $black;
+        color: $c-text;
         font-size: $fontSize-16;
         font-weight: $regular-weight;
         line-height: $lineHeight-21;
@@ -75,7 +75,7 @@
           font-size: $fontSize-14;
         }
         &::placeholder {
-          color: $dark-grey;
+          color: $c-muted;
           opacity: 1;
         }
       }
@@ -83,7 +83,7 @@
       .field__textarea:focus {
         outline: none;
         &:focus-visible {
-          outline: 2px solid $blue;
+          outline: 2px solid $c-accent;
           outline-offset: 2px;
           border-radius: $border-radius-s;
         }
@@ -112,7 +112,7 @@
         font-weight: $medium-weight;
         line-height: $lineHeight-21;
         letter-spacing: $letterSpacing--005;
-        color: $blue;
+        color: $c-accent;
         text-decoration: none;
       }
     }
@@ -134,7 +134,7 @@
       margin: 0;
       padding: $spacing-xs;
       border-radius: $border-radius-m;
-      color: $black;
+      color: $c-text;
       font-size: $fontSize-16;
       font-weight: $regular-weight;
       line-height: $lineHeight-21;

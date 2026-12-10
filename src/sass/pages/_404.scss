@@ -77,7 +77,7 @@
       font-weight: $regular-weight;
       line-height: $lineHeight-21;
       letter-spacing: $letterSpacing--005;
-      color: $dark-grey;
+      color: $c-muted;
 
       @include for-mobile() {
         font-size: $fontSize-14;

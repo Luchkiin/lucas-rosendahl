@@ -12,6 +12,10 @@ Portfolio site for Lucas Rosendahl. Static HTML, CSS and vanilla JavaScript, pub
 | `js/` | Scripts (cookie consent and analytics, menu, animations, work filters, contact form). |
 | `assets/` | Images, video, fonts, favicons. `assets/email-signatures/` and `assets/images/email/` are used by the email signature. |
 
+## Light and dark mode
+
+The site follows the system setting and has a toggle in the header that saves the choice in `localStorage`. Theme colors are CSS custom properties defined in `src/sass/abstracts/_colors.scss` (`$theme-light` / `$theme-dark`) and written out in `src/sass/base/_theme.scss`. Use the `$c-*` variables for anything that should change with the theme.
+
 ## Build CSS
 
 ```bash

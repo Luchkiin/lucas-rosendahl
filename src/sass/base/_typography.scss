@@ -27,7 +27,7 @@ h1.h1-hero {
   font-weight: $semiBold-weight;
   line-height: $lineHeight-72;
   letter-spacing: $letterSpacing--0064;
-  color: $black;
+  color: $c-text;
   @include for-tablet() {
     font-size: $fontSize-48;
     font-weight: $semiBold-weight;
@@ -47,7 +47,7 @@ h1.h1-hero {
   font-weight: $semiBold-weight;
   line-height: $lineHeight-60;
   letter-spacing: $letterSpacing--0064;
-  color: $black;
+  color: $c-text;
 }
 
 .h3 {
@@ -55,7 +55,7 @@ h1.h1-hero {
   font-weight: $semiBold-weight;
   letter-spacing: $letterSpacing--0064;
   line-height: normal;
-  color: $black;
+  color: $c-text;
 }
 
 .h4 {
@@ -63,7 +63,7 @@ h1.h1-hero {
   font-weight: $semiBold-weight;
   letter-spacing: $letterSpacing--0064;
   line-height: normal;
-  color: $black;
+  color: $c-text;
 }
 
 .h5 {
@@ -71,7 +71,7 @@ h1.h1-hero {
   font-weight: $semiBold-weight;
   letter-spacing: $letterSpacing--0064;
   line-height: normal;
-  color: $black;
+  color: $c-text;
 }
 
 .h6 {
@@ -79,7 +79,7 @@ h1.h1-hero {
   font-weight: $semiBold-weight;
   letter-spacing: $letterSpacing--0064;
   line-height: normal;
-  color: $black;
+  color: $c-text;
 }
 
 // Body
@@ -88,7 +88,7 @@ h1.h1-hero {
   font-weight: $regular-weight;
   line-height: $lineHeight-29;
   letter-spacing: $letterSpacing--005;
-  color: $black;
+  color: $c-text;
 }
 
 .body.body--medium {
@@ -96,7 +96,7 @@ h1.h1-hero {
   font-weight: $regular-weight;
   line-height: $lineHeight-21;
   letter-spacing: $letterSpacing--005;
-  color: $black;
+  color: $c-text;
 }
 
 .body.body--small {
@@ -104,7 +104,7 @@ h1.h1-hero {
   font-weight: $regular-weight;
   line-height: $lineHeight-21;
   letter-spacing: $letterSpacing--005;
-  color: $black;
+  color: $c-text;
 }
 
 .body.body--x-small {
@@ -112,7 +112,7 @@ h1.h1-hero {
   font-weight: $regular-weight;
   line-height: $lineHeight-17;
   letter-spacing: $letterSpacing--005;
-  color: $black;
+  color: $c-text;
 }
 
 // Subtitles
@@ -155,7 +155,7 @@ a.link.link--large {
   font-weight: $medium-weight;
   line-height: $lineHeight-29;
   letter-spacing: $letterSpacing--005;
-  color: $blue;
+  color: $c-accent;
   text-decoration: none;
 }
 
@@ -164,7 +164,7 @@ a.link.link--medium {
   font-weight: $medium-weight;
   line-height: $lineHeight-21;
   letter-spacing: $letterSpacing--005;
-  color: $blue;
+  color: $c-accent;
   text-decoration: none;
 }
 
@@ -173,7 +173,7 @@ a.link.link--small {
   font-weight: $medium-weight;
   line-height: $lineHeight-21;
   letter-spacing: $letterSpacing--005;
-  color: $blue;
+  color: $c-accent;
   text-decoration: none;
 }
 

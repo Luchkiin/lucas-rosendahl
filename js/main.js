@@ -511,6 +511,45 @@
     video.load();
   })();
 
+  // ===== Light / dark mode =====
+  // Default follows the system setting. The header button saves an explicit
+  // choice in localStorage ("theme"), which the inline script in <head>
+  // applies before the page paints.
+  (() => {
+    const root = document.documentElement;
+    const buttons = $$(".theme-toggle");
+    if (!buttons.length) return;
+
+    const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+    const currentTheme = () =>
+      root.dataset.theme || (systemDark.matches ? "dark" : "light");
+
+    const updateButtons = () => {
+      const next = currentTheme() === "dark" ? "light" : "dark";
+      buttons.forEach((btn) => {
+        btn.setAttribute("aria-label", `Switch to ${next} mode`);
+      });
+    };
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const next = currentTheme() === "dark" ? "light" : "dark";
+        // Back to "follow the system" when the choice matches the system
+        if ((next === "dark") === systemDark.matches) {
+          delete root.dataset.theme;
+          try { localStorage.removeItem("theme"); } catch (e) {}
+        } else {
+          root.dataset.theme = next;
+          try { localStorage.setItem("theme", next); } catch (e) {}
+        }
+        updateButtons();
+      });
+    });
+
+    systemDark.addEventListener("change", updateButtons);
+    updateButtons();
+  })();
+
   // ===== Footer year =====
   (() => {
     const yearEl = document.getElementById("year");

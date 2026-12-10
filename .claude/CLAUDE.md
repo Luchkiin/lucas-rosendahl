@@ -36,6 +36,8 @@ blanda inte in Duovo eller dess regler här.
   - Varje case har en delningsbild `assets/images/og/og-<case>.jpg` (1200×630, beskuren från hero-bilden) som används i `og:image` och `twitter:image`. `og:title` = sidans `<title>`.
 - Google Analytics 4 (ID i `js/main.js`) laddas **först efter samtycke** i cookiebannern. Ändras cookies eller tredjepartstjänster ska `privacy-policy.html` och `cookie-policy.html` uppdateras (inklusive datumet "Last updated").
 - Kontaktformuläret skickar till Formspree (`contact.html`).
+- **Ljust/mörkt läge:** färger som ska följa temat använder `$c-*`-variablerna (t.ex. `$c-text`, `$c-bg`, `$c-border`), inte `$black`/`$white` direkt. Paletterna finns i `src/sass/abstracts/_colors.scss` (`$theme-light`, `$theme-dark`). Testa nya delar i båda lägena. Ikoner i inline-SVG använder `currentColor`.
+- Temaknappen (`.theme-toggle`) och skriptet i `<head>` som läser det sparade valet finns i varje HTML-fil, precis som headern.
 - "Cookie settings" i footern är en `<button data-cookie-settings>` som öppnar cookiebannern igen.
 - Header, footer, mobilmeny och cookiebanner är kopierade i varje HTML-fil. En ändring där måste göras i **alla** sidor.
 
