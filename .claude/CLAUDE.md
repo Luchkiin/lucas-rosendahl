@@ -17,7 +17,7 @@ blanda inte in Duovo eller dess regler här.
 - `index.html`, `about.html`, `work.html`, `contact.html`, `404.html`, `privacy-policy.html`, `cookie-policy.html`
 - `work/*.html` – en sida per case, alla byggda på samma mall (kopiera en befintlig case-sida för ett nytt case).
 - `css/main.css` – den CSS som sajten laddar. **Den är kompilerad från `src/sass/`** – redigera Sass-filerna och kompilera, ändra inte `main.css` för hand.
-  - Kompilera: `npx sass src/sass/main.scss css/main.css` (ger `main.css.map` bredvid).
+  - Kompilera: `npx -y sass@1.109.0 src/sass/main.scss css/main.css` (ger `main.css.map` bredvid). Den versionen ger exakt samma utdata som den befintliga filen.
   - `css/main-min.css` används inte av någon sida.
 - `js/main.js` – cookiebanner + Google Analytics, mobilmeny, sticky header, laddning av hover-bilder, årtal i footern. Laddas på alla sidor.
 - `js/reveal.js` (animationer), `js/accordions.js`, `js/work.js` (filter/vy på work.html), `js/contact-form.js` (Formspree).
@@ -32,8 +32,11 @@ blanda inte in Duovo eller dess regler här.
   - Hero: 2880 px bred + en 1440 px-version, med `srcset`/`sizes`, `width`/`height` och `fetchpriority="high"`.
   - Hover-miniatyrer: under ~100 kB. I HTML används `data-src` (inte `src`) – `js/main.js` laddar dem bara på enheter med mus.
   - Övriga bilder: `loading="lazy"` och en beskrivande `alt`. Dekorativa bilder får `alt=""`.
+  - Alla `<img>` har `width`/`height` med bildens verkliga mått (CSS har `height: auto`).
+  - Varje case har en delningsbild `assets/images/og/og-<case>.jpg` (1200×630, beskuren från hero-bilden) som används i `og:image` och `twitter:image`. `og:title` = sidans `<title>`.
 - Google Analytics 4 (ID i `js/main.js`) laddas **först efter samtycke** i cookiebannern. Ändras cookies eller tredjepartstjänster ska `privacy-policy.html` och `cookie-policy.html` uppdateras (inklusive datumet "Last updated").
 - Kontaktformuläret skickar till Formspree (`contact.html`).
+- "Cookie settings" i footern är en `<button data-cookie-settings>` som öppnar cookiebannern igen.
 - Header, footer, mobilmeny och cookiebanner är kopierade i varje HTML-fil. En ändring där måste göras i **alla** sidor.
 
 ## Förhandsgranska lokalt

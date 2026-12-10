@@ -114,6 +114,10 @@
         strong {
           color: $black;
         }
+        // Buttons inside text (e.g. "Change cookie settings") keep black text
+        .button {
+          color: $black;
+        }
       }
     }
   }

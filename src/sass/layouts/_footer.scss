@@ -167,19 +167,31 @@
       }
       .footer__policies {
         display: flex;
-        gap: 96px;
+        gap: $spacing-xl;
         font-size: $fontSize-14;
         font-weight: $semiBold-weight;
         letter-spacing: $letterSpacing-048;
         @include for-tablet() {
-          gap: $spacing-xl;
+          gap: $spacing-m;
         }
         @include for-mobile() {
           flex-direction: column;
           gap: $spacing-xxs;
           order: 1;
         }
-        a {
+        // "Cookie settings" is a button that looks like the links
+        button {
+          appearance: none;
+          border: 0;
+          padding: 0;
+          margin: 0;
+          font: inherit;
+          letter-spacing: inherit;
+          text-align: left;
+          cursor: pointer;
+        }
+        a,
+        button {
           position: relative;
           background-image: linear-gradient(
             to right,

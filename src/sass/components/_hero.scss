@@ -67,7 +67,11 @@
           padding-top: calc(52px + #{$spacing-m});
           padding-left: $spacing-s;
           padding-right: $spacing-s;
-          padding-bottom: $spacing-m;
+          // Room for the cookie banner while it is visible (set in main.js)
+          padding-bottom: calc(
+            #{$spacing-m} + var(--cookie-banner-offset, 0px)
+          );
+          transition: padding-bottom 600ms cubic-bezier(0.215, 0.61, 0.355, 1);
           max-width: 100%;
         }
       }

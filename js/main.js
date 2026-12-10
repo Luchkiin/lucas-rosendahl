@@ -267,10 +267,21 @@
     const banner = document.querySelector("[data-cookie-consent]");
     if (!banner) return;
 
+    // Lets the hero make room for the banner on small screens (see _hero.scss)
+    const setBannerOffset = (visible) => {
+      const content = banner.querySelector(".cookie-consent__content");
+      const height = visible && content ? content.offsetHeight + 16 : 0;
+      document.documentElement.style.setProperty(
+        "--cookie-banner-offset",
+        `${height}px`,
+      );
+    };
+
     const showBanner = () => {
       banner.hidden = false;
       banner.classList.remove("is-leaving");
       banner.classList.add("is-entering");
+      setBannerOffset(true);
 
       requestAnimationFrame(() => {
         banner.classList.add("is-visible");
@@ -283,6 +294,7 @@
 
       banner.classList.add("is-leaving");
       banner.classList.remove("is-visible");
+      setBannerOffset(false);
 
       const done = (e) => {
         if (content && e.target !== content) return;
@@ -361,18 +373,58 @@
       });
     };
 
+    // Everything outside the menu is made inert while it is open
+    const pageParts = () =>
+      $$(".page-transition, [data-cookie-consent], .site-header > .container");
+
+    const focusables = () =>
+      $$("a[href], button:not([disabled])", menu).filter(
+        (el) => el.offsetParent !== null,
+      );
+
     const openMenu = () => {
       applyOpenStagger();
       root.classList.add("is-menu-open");
       toggleBtn.setAttribute("aria-expanded", "true");
       menu.setAttribute("aria-hidden", "false");
+      pageParts().forEach((el) => (el.inert = true));
+
+      // Wait for the menu to become visible before moving focus
+      requestAnimationFrame(() => {
+        (closeBtn || focusables()[0])?.focus({ preventScroll: true });
+      });
     };
 
     const closeMenu = () => {
+      if (!root.classList.contains("is-menu-open")) return;
+
+      const focusWasInMenu = menu.contains(document.activeElement);
+
       root.classList.remove("is-menu-open");
       toggleBtn.setAttribute("aria-expanded", "false");
       menu.setAttribute("aria-hidden", "true");
+      pageParts().forEach((el) => (el.inert = false));
+
+      if (focusWasInMenu) toggleBtn.focus({ preventScroll: true });
     };
+
+    // Keep Tab inside the open menu
+    menu.addEventListener("keydown", (e) => {
+      if (e.key !== "Tab") return;
+      const items = focusables();
+      if (!items.length) return;
+
+      const first = items[0];
+      const last = items[items.length - 1];
+
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    });
 
     toggleBtn.addEventListener("click", () => {
       root.classList.contains("is-menu-open") ? closeMenu() : openMenu();
@@ -442,6 +494,21 @@
         ?.querySelector(".project-card__img--hover[data-src]");
       if (img) load(img);
     });
+  })();
+
+  // ===== Hero video: skip download for reduced motion / data saver =====
+  (() => {
+    const video = document.querySelector(".hero-card__video");
+    if (!video) return;
+
+    const saveData = navigator.connection?.saveData === true;
+    if (!prefersReducedMotion && !saveData) return;
+
+    // The poster image is shown instead (CSS also hides the video)
+    video.removeAttribute("autoplay");
+    video.pause();
+    video.querySelectorAll("source").forEach((source) => source.remove());
+    video.load();
   })();
 
   // ===== Footer year =====
