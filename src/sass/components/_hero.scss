@@ -76,18 +76,6 @@
         }
       }
 
-      .hero-card__overline {
-        color: $white;
-        font-size: $fontSize-14;
-        font-weight: $semiBold-weight;
-        letter-spacing: $letterSpacing--005;
-        text-transform: $uppercase;
-        margin-bottom: 12px;
-        @include for-tablet() {
-          margin-bottom: $spacing-xxs;
-        }
-      }
-
       .hero-card__lead {
         font-size: $fontSize-20;
         font-weight: $regular-weight;
