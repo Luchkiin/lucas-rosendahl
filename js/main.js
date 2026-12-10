@@ -201,7 +201,13 @@
   };
 
   const enableOptionalCookies = async () => {
-    if (analyticsLoaded) return;
+    window[`ga-disable-${GA_MEASUREMENT_ID}`] = false;
+
+    if (analyticsLoaded) {
+      // Consent given again after a decline on the same page
+      window.gtag?.("consent", "update", { analytics_storage: "granted" });
+      return;
+    }
 
     try {
       await loadScript(
@@ -227,10 +233,33 @@
     }
   };
 
+  const deleteAnalyticsCookies = () => {
+    const names = document.cookie
+      .split(";")
+      .map((c) => c.split("=")[0].trim())
+      .filter((name) => name === "_ga" || name.startsWith("_ga_"));
+
+    // GA sets cookies on the top-level domain, so clear both variants
+    const host = window.location.hostname;
+    const domains = ["", host, `.${host.replace(/^www\./, "")}`];
+
+    names.forEach((name) => {
+      domains.forEach((domain) => {
+        document.cookie = `${name}=; Path=/; Max-Age=0${
+          domain ? `; Domain=${domain}` : ""
+        }`;
+      });
+    });
+  };
+
   const disableOptionalCookies = () => {
-    analyticsLoaded = false;
-    analyticsTrackingInitialized = false;
-    scrollTracked = false;
+    // Stop an already loaded GA from sending more data on this page
+    window[`ga-disable-${GA_MEASUREMENT_ID}`] = true;
+    if (typeof window.gtag === "function") {
+      window.gtag("consent", "update", { analytics_storage: "denied" });
+    }
+
+    deleteAnalyticsCookies();
   };
 
   // ===== Cookie consent =====
@@ -288,12 +317,24 @@
       if (choice === "decline") handleChoice("declined");
     });
 
+    // "Cookie settings" links/buttons reopen the banner
+    document.addEventListener("click", (e) => {
+      const trigger = e.target.closest("[data-cookie-settings]");
+      if (!trigger) return;
+
+      e.preventDefault();
+      showBanner();
+      banner.querySelector("[data-consent]")?.focus({ preventScroll: true });
+    });
+
     const consent = getConsent();
 
     if (!consent) {
       showBanner();
     } else if (consent === "accepted") {
       enableOptionalCookies();
+    } else if (consent === "declined") {
+      deleteAnalyticsCookies();
     }
   })();
 
@@ -376,6 +417,31 @@
 
     updateHeaderState();
     window.addEventListener("scroll", onScroll, { passive: true });
+  })();
+
+  // ===== Hover images (only loaded on devices that can hover) =====
+  (() => {
+    const hoverImgs = $$(".project-card__img--hover[data-src]");
+    if (!hoverImgs.length) return;
+
+    const load = (img) => {
+      if (!img.dataset.src) return;
+      img.src = img.dataset.src;
+      img.removeAttribute("data-src");
+    };
+
+    if (window.matchMedia?.("(hover: hover) and (pointer: fine)")?.matches) {
+      hoverImgs.forEach(load);
+      return;
+    }
+
+    // Touch devices: only load when a card gets keyboard focus
+    document.addEventListener("focusin", (e) => {
+      const img = e.target
+        .closest?.(".project-card")
+        ?.querySelector(".project-card__img--hover[data-src]");
+      if (img) load(img);
+    });
   })();
 
   // ===== Footer year =====
